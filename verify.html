@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Originality Verifier — The E8 Lattice Singularity</title>
+  <meta name="description" content="Client-side cryptographic SHA-256 and SHA-512 verifier for official files of The E8 Lattice Singularity repository.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f5f7fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --cobalt: #1d4ed8;
+      --cobalt-hover: #1e40af;
+      --cobalt-soft: #eff6ff;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .masthead-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    /* Header */
+    .intro {
+      margin-bottom: 24px;
+      max-width: 68ch;
+    }
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Primary Verification Instrument */
+    .instrument {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .dropzone:hover,
+    .dropzone.is-dragover {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+    .dropzone-heading {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .dropzone-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--cobalt-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+
+    .btn-small {
+      padding: 4px 10px;
+      font-size: 12.5px;
+      border-radius: 4px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .instrument-footnote {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Results list */
+    .results-section {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .results-section:empty { display: none; }
+
+    .verdict {
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 16px 18px;
+      background: var(--surface);
+    }
+    .verdict.is-ok {
+      border-color: var(--ok-border);
+      border-left-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .verdict.is-renamed {
+      border-color: var(--ok-border);
+      border-left-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .verdict.is-bad {
+      border-color: var(--bad-border);
+      border-left-color: var(--bad);
+      background: var(--bad-bg);
+    }
+    .verdict.is-pending {
+      border-color: var(--border);
+      border-left-color: var(--cobalt);
+      background: var(--surface-subtle);
+    }
+
+    .verdict-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 6px;
+    }
+    .verdict-file {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    .verdict-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .is-ok .verdict-pill,
+    .is-renamed .verdict-pill {
+      background: var(--ok);
+      color: #ffffff;
+    }
+    .is-bad .verdict-pill {
+      background: var(--bad);
+      color: #ffffff;
+    }
+    .is-pending .verdict-pill {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .verdict-summary {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .digest-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 4px 12px;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+    .digest-key {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .digest-val {
+      font-family: "IBM Plex Mono", monospace;
+      word-break: break-all;
+      color: var(--ink);
+    }
+
+    /* Canonical Registry Table */
+    .section-block {
+      margin-bottom: 32px;
+    }
+    .section-block h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .section-block > p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      max-width: 72ch;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .file-cell-name {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 500;
+      font-size: 13px;
+      word-break: break-all;
+    }
+    .file-cell-desc {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .num {
+      font-family: "IBM Plex Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
+
+    /* CLI box */
+    pre.cli-box {
+      margin: 0;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .footer {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+
+    @media (max-width: 640px) {
+      .digest-grid { grid-template-columns: 1fr; gap: 2px; }
+      .digest-key { margin-top: 6px; }
+      .digest-key:first-child { margin-top: 0; }
+      .instrument { padding: 16px; }
+      .dropzone { padding: 26px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-title">The E8 Lattice Singularity</div>
+      <nav class="masthead-nav" aria-label="Repository links">
+        <a href="./index.html">3D Visualization</a>
+        <a href="https://github.com/e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/e8latticesingularity/E8-IVM-7.5-Verification" target="_blank" rel="noopener noreferrer">Proof Archive</a>
+        <a href="https://zenodo.org/records/24789023" target="_blank" rel="noopener noreferrer">Zenodo Record</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <h1>Check if a file is original</h1>
+      <p>
+        Select or drop any local file to compute its cryptographic SHA-256 and SHA-512 fingerprints inside your browser and compare them against the official canonical manifest for this repository. Renamed copies with identical bytes are recognized automatically.
+      </p>
+    </section>
+
+    <main class="instrument" aria-label="Cryptographic file verifier">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-describedby="dropzone-help">
+        <p class="dropzone-heading">Drop a file here to verify its originality</p>
+        <p id="dropzone-help" class="dropzone-sub">
+          Works with manuscripts (.md), visualizations (.html), scripts (.py), or renamed copies. Nothing is uploaded; hashing runs locally via Web Crypto.
+        </p>
+        <div class="action-row">
+          <button id="btn-choose" type="button" class="btn btn-primary">Choose file(s) to check</button>
+          <button id="btn-live" type="button" class="btn btn-secondary">Verify live hosted files</button>
+        </div>
+        <input id="file-input" class="file-input" type="file" multiple>
+      </div>
+
+      <div class="instrument-footnote">
+        <span id="manifest-status">Loading canonical manifest...</span>
+        <span>Algorithms: SHA-256 and SHA-512 (Web Crypto API)</span>
+      </div>
+
+      <div id="results" class="results-section" aria-live="polite"></div>
+    </main>
+
+    <section class="section-block" aria-labelledby="registry-heading">
+      <h2 id="registry-heading">Official canonical file registry</h2>
+      <p>
+        Any single-bit edit changes both SHA-256 and SHA-512 completely. A file whose computed digest and byte size match an entry below is byte-for-byte identical to the published original.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Bytes</th>
+              <th>SHA-256 Digest</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="manifest-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="cli-heading">
+      <h2 id="cli-heading">Verify from the command line</h2>
+      <p>
+        You can also run the zero-dependency Python verifier or standard <code>sha256sum</code> offline on Linux, macOS, or Windows.
+      </p>
+      <pre class="cli-box"># Check any local file (even if renamed, e.g. e8neon_v2.md)
+python3 verify_original.py path/to/file.md
+
+# Verify every canonical file in the repository
+python3 verify_original.py
+
+# Or verify using standard GNU coreutils
+sha256sum -c SHA256SUMS.txt</pre>
+    </section>
+
+    <footer class="footer">
+      <span>Author: Dr. Csonka György Zbigniew</span>
+      <span>Manifest source: <a href="./integrity_manifest.json">integrity_manifest.json</a> / <a href="./SHA256SUMS.txt">SHA256SUMS.txt</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // Embedded canonical fallback so verify.html also works offline over file://
+    const FALLBACK_MANIFEST = {
+      schema_version: "1.0.0",
+      repository: "e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
+      author: "Dr. Csonka György Zbigniew",
+      zenodo_record: "https://zenodo.org/records/24789023",
+      verification_repo: "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification",
+      files: [
+        {
+          filename: "E8Lattice_SIngularity_Neon_Corrected_v2.md",
+          description: "Unified Single-Book Manuscript (Golden Pi Edition)",
+          bytes: 4194551,
+          sha256: "8fbc12dc4af5191beee19de00036e06f54ef64446ef92fe73c8841d3ea4c96a1",
+          sha512: "3f44be91760548e6812565506b08aa168f40d8847c3b5f3e9dc40c9c89e6ee2c517102e2e3f31acd784d6d12ba2cc65d643411a6788dffb13a7e0bc89653e001"
+        },
+        {
+          filename: "E83Dargongenerated.html",
+          description: "Interactive 3D E8 x 64-Tetrahedron WebGL Visualization",
+          bytes: 428889,
+          sha256: "5fd18d47c0ea7ae2c870bce0de6826b143ff030702d08fc826dc66a01af62d82",
+          sha512: "48a0ffc88aa6ac535e6059f5cea4ff52436ca8eb63cd64e025544b421a6f5fa643a7aa0b07204a6a155442aa855035b5a3cb35060e779420a761f19f6b6b5fc5"
+        },
+        {
+          filename: "index.html",
+          description: "GitHub Pages Entrypoint (Exact Copy of E83Dargongenerated.html)",
+          bytes: 428889,
+          sha256: "5fd18d47c0ea7ae2c870bce0de6826b143ff030702d08fc826dc66a01af62d82",
+          sha512: "48a0ffc88aa6ac535e6059f5cea4ff52436ca8eb63cd64e025544b421a6f5fa643a7aa0b07204a6a155442aa855035b5a3cb35060e779420a761f19f6b6b5fc5"
+        },
+        {
+          filename: "verify_original.py",
+          description: "CLI File Originality Verifier",
+          bytes: 9630,
+          sha256: "c8369b6b4662947ca7b869be26f64fd9fcb9b4c8365f19d58c4ef2fae5777874",
+          sha512: "081c776e693798e9b3823a175158262c40ebcea497c49911639df1c4402bbace227960c6095a967db35d010927aeb8b5228b29fea2f8b248166869b404d3f1d8"
+        },
+        {
+          filename: "README.md",
+          description: "Repository Overview & Verification Guide",
+          bytes: 1314,
+          sha256: "4d949e5bba638ee4665b91f5e9df8ab659cb88bd9c8592c2f2084700bb4e656f",
+          sha512: "64ffb81d2807963c5e67495a645d23fb9cba11659ab90571978f13295ddf0e1d0261022ade2931dd6a6e4795018eebe12fd2f960a16f5671a2e45a6b5db10188"
+        }
+      ]
+    };
+
+    let activeManifest = FALLBACK_MANIFEST;
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+    const btnChoose = document.getElementById("btn-choose");
+    const btnLive = document.getElementById("btn-live");
+    const resultsEl = document.getElementById("results");
+    const manifestStatusEl = document.getElementById("manifest-status");
+    const manifestTbody = document.getElementById("manifest-tbody");
+
+    function toHex(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let out = "";
+      for (let i = 0; i < bytes.length; i++) {
+        out += bytes[i].toString(16).padStart(2, "0");
+      }
+      return out;
+    }
+
+    async function hashBuffer(buffer) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("Web Crypto API requires HTTPS or localhost.");
+      }
+      const [h256, h512] = await Promise.all([
+        crypto.subtle.digest("SHA-256", buffer),
+        crypto.subtle.digest("SHA-512", buffer)
+      ]);
+      return {
+        bytes: buffer.byteLength,
+        sha256: toHex(h256),
+        sha512: toHex(h512)
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatBytes(n) {
+      return Number(n).toLocaleString("en-US") + " bytes";
+    }
+
+    function evaluateDigest(filename, digest) {
+      const entries = activeManifest.files;
+      const hashMatches = entries.filter(
+        (e) => e.sha256 === digest.sha256 && e.sha512 === digest.sha512 && e.bytes === digest.bytes
+      );
+      const nameMatch = entries.find((e) => e.filename === filename);
+
+      if (hashMatches.length > 0) {
+        const exact = hashMatches.find((e) => e.filename === filename);
+        if (exact) {
+          return {
+            css: "is-ok",
+            pill: "Original verified",
+            summary: `Exact byte-for-byte match with official file ${exact.filename} (${exact.description}).`,
+            matched: exact
+          };
+        }
+        const names = hashMatches.map((e) => e.filename).join(", ");
+        return {
+          css: "is-renamed",
+          pill: "Original content (renamed)",
+          summary: `Content is 100% original and byte-for-byte identical to ${names}, saved under a different filename.`,
+          matched: hashMatches[0]
+        };
+      }
+
+      if (nameMatch) {
+        const delta = digest.bytes - nameMatch.bytes;
+        const sign = delta > 0 ? `+${delta}` : `${delta}`;
+        return {
+          css: "is-bad",
+          pill: "Modified — not original",
+          summary: `Filename matches ${nameMatch.filename}, but the cryptographic hash does not match the published original (size delta: ${sign} bytes).`,
+          expected: nameMatch
+        };
+      }
+
+      return {
+        css: "is-bad",
+        pill: "Not in official manifest",
+        summary: "No official file in integrity_manifest.json matches this file's SHA-256 and SHA-512 fingerprint."
+      };
+    }
+
+    function renderVerdictCard(filename, digest, verdict) {
+      const card = document.createElement("article");
+      card.className = `verdict ${verdict.css}`;
+      let rows = `
+        <div class="digest-key">Byte size</div>
+        <div class="digest-val">${escapeHtml(formatBytes(digest.bytes))}${verdict.expected ? ` (expected ${escapeHtml(formatBytes(verdict.expected.bytes))})` : ""}</div>
+        <div class="digest-key">Computed SHA-256</div>
+        <div class="digest-val">${escapeHtml(digest.sha256)}</div>
+      `;
+      if (verdict.expected) {
+        rows += `
+          <div class="digest-key">Expected SHA-256</div>
+          <div class="digest-val">${escapeHtml(verdict.expected.sha256)}</div>
+        `;
+      }
+      rows += `
+        <div class="digest-key">Computed SHA-512</div>
+        <div class="digest-val">${escapeHtml(digest.sha512)}</div>
+      `;
+
+      card.innerHTML = `
+        <div class="verdict-header">
+          <span class="verdict-file">${escapeHtml(filename)}</span>
+          <span class="verdict-pill">${escapeHtml(verdict.pill)}</span>
+        </div>
+        <p class="verdict-summary">${escapeHtml(verdict.summary)}</p>
+        <div class="digest-grid">${rows}</div>
+      `;
+      return card;
+    }
+
+    function renderErrorCard(filename, message) {
+      const card = document.createElement("article");
+      card.className = "verdict is-bad";
+      card.innerHTML = `
+        <div class="verdict-header">
+          <span class="verdict-file">${escapeHtml(filename)}</span>
+          <span class="verdict-pill">Verification error</span>
+        </div>
+        <p class="verdict-summary">${escapeHtml(message)}</p>
+      `;
+      return card;
+    }
+
+    async function handleLocalFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+      resultsEl.innerHTML = "";
+
+      for (const file of files) {
+        const placeholder = document.createElement("article");
+        placeholder.className = "verdict is-pending";
+        placeholder.innerHTML = `
+          <div class="verdict-header">
+            <span class="verdict-file">${escapeHtml(file.name)}</span>
+            <span class="verdict-pill">Hashing...</span>
+          </div>
+          <p class="verdict-summary">Computing SHA-256 and SHA-512 locally (${escapeHtml(formatBytes(file.size))})...</p>
+        `;
+        resultsEl.appendChild(placeholder);
+
+        try {
+          const buf = await file.arrayBuffer();
+          const digest = await hashBuffer(buf);
+          const verdict = evaluateDigest(file.name, digest);
+          placeholder.replaceWith(renderVerdictCard(file.name, digest, verdict));
+        } catch (err) {
+          placeholder.replaceWith(renderErrorCard(file.name, err.message || String(err)));
+        }
+      }
+    }
+
+    async function verifyLiveHostedFiles() {
+      btnLive.disabled = true;
+      btnLive.textContent = "Verifying hosted files...";
+      resultsEl.innerHTML = "";
+
+      for (const entry of activeManifest.files) {
+        const placeholder = document.createElement("article");
+        placeholder.className = "verdict is-pending";
+        placeholder.innerHTML = `
+          <div class="verdict-header">
+            <span class="verdict-file">${escapeHtml(entry.filename)}</span>
+            <span class="verdict-pill">Fetching...</span>
+          </div>
+          <p class="verdict-summary">Downloading ./${escapeHtml(entry.filename)} from GitHub Pages and computing hashes...</p>
+        `;
+        resultsEl.appendChild(placeholder);
+
+        try {
+          const resp = await fetch(`./${encodeURIComponent(entry.filename)}`, { cache: "no-store" });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status} while fetching ./${entry.filename}`);
+          }
+          const buf = await resp.arrayBuffer();
+          const digest = await hashBuffer(buf);
+          const verdict = evaluateDigest(entry.filename, digest);
+          placeholder.replaceWith(renderVerdictCard(entry.filename, digest, verdict));
+        } catch (err) {
+          placeholder.replaceWith(
+            renderErrorCard(
+              entry.filename,
+              `Could not fetch hosted file (live check requires HTTPS GitHub Pages): ${err.message || err}`
+            )
+          );
+        }
+      }
+
+      btnLive.disabled = false;
+      btnLive.textContent = "Verify live hosted files";
+    }
+
+    function renderRegistryTable() {
+      manifestTbody.innerHTML = "";
+      for (const entry of activeManifest.files) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <span class="file-cell-name">${escapeHtml(entry.filename)}</span>
+            <span class="file-cell-desc">${escapeHtml(entry.description)}</span>
+          </td>
+          <td class="num">${escapeHtml(entry.bytes.toLocaleString("en-US"))}</td>
+          <td class="mono">${escapeHtml(entry.sha256)}</td>
+          <td>
+            <button type="button" class="btn btn-secondary btn-small" data-copy="${escapeHtml(entry.sha256)}">Copy SHA-256</button>
+          </td>
+        `;
+        manifestTbody.appendChild(tr);
+      }
+
+      manifestTbody.querySelectorAll("button[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.getAttribute("data-copy");
+          try {
+            await navigator.clipboard.writeText(val);
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = "Copy SHA-256"; }, 1600);
+          } catch (_err) {
+            btn.textContent = "Select hash";
+            setTimeout(() => { btn.textContent = "Copy SHA-256"; }, 1600);
+          }
+        });
+      });
+    }
+
+    async function loadLiveManifest() {
+      try {
+        const resp = await fetch("./integrity_manifest.json", { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const parsed = await resp.json();
+        if (parsed && Array.isArray(parsed.files) && parsed.files.length > 0) {
+          activeManifest = parsed;
+          manifestStatusEl.textContent = `Manifest loaded live from ./integrity_manifest.json (${parsed.files.length} canonical files)`;
+        } else {
+          throw new Error("Invalid manifest format");
+        }
+      } catch (_err) {
+        activeManifest = FALLBACK_MANIFEST;
+        manifestStatusEl.textContent = `Using embedded canonical manifest (${FALLBACK_MANIFEST.files.length} files, offline-ready)`;
+      }
+      renderRegistryTable();
+    }
+
+    btnChoose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    btnLive.addEventListener("click", (e) => {
+      e.stopPropagation();
+      verifyLiveHostedFiles();
+    });
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      handleLocalFiles(fileInput.files);
+      fileInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("is-dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("is-dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      handleLocalFiles(e.dataTransfer.files);
+    });
+
+    loadLiveManifest();
+  </script>
+</body>
+</html>

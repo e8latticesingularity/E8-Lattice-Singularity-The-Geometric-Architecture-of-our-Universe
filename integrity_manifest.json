@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
+  "author": "Dr. Csonka György Zbigniew",
+  "zenodo_record": "https://zenodo.org/records/24789023",
+  "verification_repo": "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification",
+  "files": [
+    {
+      "filename": "E8Lattice_SIngularity_Neon_Corrected_v2.md",
+      "description": "Unified Single-Book Manuscript (Golden Pi Edition)",
+      "bytes": 4194551,
+      "sha256": "8fbc12dc4af5191beee19de00036e06f54ef64446ef92fe73c8841d3ea4c96a1",
+      "sha512": "3f44be91760548e6812565506b08aa168f40d8847c3b5f3e9dc40c9c89e6ee2c517102e2e3f31acd784d6d12ba2cc65d643411a6788dffb13a7e0bc89653e001"
+    },
+    {
+      "filename": "E83Dargongenerated.html",
+      "description": "Interactive 3D E8 x 64-Tetrahedron WebGL Visualization",
+      "bytes": 428889,
+      "sha256": "5fd18d47c0ea7ae2c870bce0de6826b143ff030702d08fc826dc66a01af62d82",
+      "sha512": "48a0ffc88aa6ac535e6059f5cea4ff52436ca8eb63cd64e025544b421a6f5fa643a7aa0b07204a6a155442aa855035b5a3cb35060e779420a761f19f6b6b5fc5"
+    },
+    {
+      "filename": "index.html",
+      "description": "GitHub Pages Entrypoint (Exact Copy of E83Dargongenerated.html)",
+      "bytes": 428889,
+      "sha256": "5fd18d47c0ea7ae2c870bce0de6826b143ff030702d08fc826dc66a01af62d82",
+      "sha512": "48a0ffc88aa6ac535e6059f5cea4ff52436ca8eb63cd64e025544b421a6f5fa643a7aa0b07204a6a155442aa855035b5a3cb35060e779420a761f19f6b6b5fc5"
+    },
+    {
+      "filename": "verify_original.py",
+      "description": "CLI File Originality Verifier",
+      "bytes": 9630,
+      "sha256": "c8369b6b4662947ca7b869be26f64fd9fcb9b4c8365f19d58c4ef2fae5777874",
+      "sha512": "081c776e693798e9b3823a175158262c40ebcea497c49911639df1c4402bbace227960c6095a967db35d010927aeb8b5228b29fea2f8b248166869b404d3f1d8"
+    },
+    {
+      "filename": "README.md",
+      "description": "Repository Overview & Verification Guide",
+      "bytes": 1314,
+      "sha256": "4d949e5bba638ee4665b91f5e9df8ab659cb88bd9c8592c2f2084700bb4e656f",
+      "sha512": "64ffb81d2807963c5e67495a645d23fb9cba11659ab90571978f13295ddf0e1d0261022ade2931dd6a6e4795018eebe12fd2f960a16f5671a2e45a6b5db10188"
+    }
+  ]
+}
