@@ -28,10 +28,10 @@
     },
     {
       "filename": "verify_original.py",
-      "description": "CLI File Originality Verifier",
-      "bytes": 9630,
-      "sha256": "c8369b6b4662947ca7b869be26f64fd9fcb9b4c8365f19d58c4ef2fae5777874",
-      "sha512": "081c776e693798e9b3823a175158262c40ebcea497c49911639df1c4402bbace227960c6095a967db35d010927aeb8b5228b29fea2f8b248166869b404d3f1d8"
+      "description": "Read-Only CLI File Originality Verifier",
+      "bytes": 7116,
+      "sha256": "34e23b905b51c700807487f56c70aad88b4e757e0c2a6eb7befd577d7994f25e",
+      "sha512": "c35d518dcfce15d103a646c5f046ae1655ba4c408e6fec424470a160d1d1a03eb2e8e2fd80a64b413b3ed753b3e82ae52e0e72cfa0fc5cdd8bc0ec3036048acd"
     },
     {
       "filename": "README.md",

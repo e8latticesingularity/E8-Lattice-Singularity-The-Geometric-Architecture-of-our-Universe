@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Cryptographic File Originality & Integrity Verifier
+Read-Only Cryptographic File Originality & Integrity Verifier
 for E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe.
 
+Strictly read-only (never writes or modifies any file).
 Zero external dependencies (Python 3 standard library only).
 
 Usage:
@@ -21,28 +22,6 @@ from pathlib import Path
 from typing import Any
 
 MANIFEST_NAME = "integrity_manifest.json"
-CANONICAL_FILES = [
-    (
-        "E8Lattice_SIngularity_Neon_Corrected_v2.md",
-        "Unified Single-Book Manuscript (Golden Pi Edition)",
-    ),
-    (
-        "E83Dargongenerated.html",
-        "Interactive 3D E8 x 64-Tetrahedron WebGL Visualization",
-    ),
-    (
-        "index.html",
-        "GitHub Pages Entrypoint (Exact Copy of E83Dargongenerated.html)",
-    ),
-    (
-        "verify_original.py",
-        "CLI File Originality Verifier",
-    ),
-    (
-        "README.md",
-        "Repository Overview & Verification Guide",
-    ),
-]
 
 
 def compute_digests(path: Path) -> dict[str, Any]:
@@ -60,43 +39,6 @@ def compute_digests(path: Path) -> dict[str, Any]:
         "sha256": h256.hexdigest(),
         "sha512": h512.hexdigest(),
     }
-
-
-def generate_manifest(repo_dir: Path) -> dict[str, Any]:
-    """Regenerate integrity_manifest.json and SHA256SUMS.txt from canonical repo files."""
-    files_meta: list[dict[str, Any]] = []
-    sha256_lines: list[str] = []
-
-    for rel_name, description in CANONICAL_FILES:
-        fpath = repo_dir / rel_name
-        if not fpath.is_file():
-            raise FileNotFoundError(f"Canonical file missing: {fpath}")
-        digests = compute_digests(fpath)
-        files_meta.append(
-            {
-                "filename": rel_name,
-                "description": description,
-                "bytes": digests["bytes"],
-                "sha256": digests["sha256"],
-                "sha512": digests["sha512"],
-            }
-        )
-        sha256_lines.append(f"{digests['sha256']}  {rel_name}")
-
-    manifest = {
-        "schema_version": "1.0.0",
-        "repository": "e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
-        "author": "Dr. Csonka György Zbigniew",
-        "zenodo_record": "https://zenodo.org/records/24789023",
-        "verification_repo": "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification",
-        "files": files_meta,
-    }
-    (repo_dir / MANIFEST_NAME).write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    (repo_dir / "SHA256SUMS.txt").write_text("\n".join(sha256_lines) + "\n", encoding="utf-8")
-    return manifest
 
 
 def load_manifest(manifest_path: Path) -> dict[str, Any]:
@@ -119,7 +61,6 @@ def check_file(target: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     computed = compute_digests(target)
     entries = manifest["files"]
 
-    # Find all manifest entries whose SHA-256 and SHA-512 match identically
     hash_matches = [
         e
         for e in entries
@@ -198,7 +139,7 @@ def check_file(target: Path, manifest: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Verify whether local files are exact originals from the E8 Lattice Singularity repository."
+        description="Read-only verifier checking whether local files are exact originals from this archive."
     )
     parser.add_argument(
         "files",
@@ -216,22 +157,9 @@ def main() -> int:
         action="store_true",
         help="Output machine-readable JSON.",
     )
-    parser.add_argument(
-        "--generate-manifest",
-        action="store_true",
-        help="Regenerate integrity_manifest.json and SHA256SUMS.txt in the repository root.",
-    )
     args = parser.parse_args()
 
     repo_dir = Path(__file__).resolve().parent
-    if args.generate_manifest:
-        manifest = generate_manifest(repo_dir)
-        if args.json:
-            print(json.dumps(manifest, indent=2, ensure_ascii=False))
-        else:
-            print(f"Generated {MANIFEST_NAME} and SHA256SUMS.txt ({len(manifest['files'])} files).")
-        return 0
-
     manifest = load_manifest(args.manifest)
     targets = (
         [Path(f) for f in args.files]
