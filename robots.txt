@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/sitemap.xml
