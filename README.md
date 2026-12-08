@@ -4,15 +4,17 @@ How to embed and stabilize a 64-tetrahedron Isotropic Vector Matrix (IVM) inside
 
 ## Live Apps & Files
 
+- **Official Website:** https://e8latticesingularity.com/
 - **Interactive 3D Visualization:** https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/ ([E83Dargongenerated.html](E83Dargongenerated.html) / [index.html](index.html))
 - **File Originality Checker (Browser App):** https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/verify.html
-- **Unified Manuscript:** [E8Lattice_SIngularity_Neon_Corrected_v2.md](E8Lattice_SIngularity_Neon_Corrected_v2.md)
-- **Symbolic & Numerical Proof Archive (Zenodo-ready):** https://github.com/e8latticesingularity/E8-IVM-7.5-Verification
-- **Zenodo Record:** https://zenodo.org/records/24789023
+- **Unified Manuscript (Latest v5):** [E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md](E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md)
+- **Previous Archived Edition (v2):** [E8Lattice_SIngularity_Neon_Corrected_v2.md](E8Lattice_SIngularity_Neon_Corrected_v2.md)
+- **Symbolic & Numerical Proof Archive (32 Theorems, 36-Page PDF):** https://github.com/e8latticesingularity/E8-IVM-7.5-Verification
+- **Official Zenodo Record:** https://doi.org/10.5281/zenodo.24968959 (Concept DOI: `10.5281/zenodo.22111500`)
 
 ## Verify File Originality (CLI)
 
-Check all repository files or verify whether any downloaded/renamed copy (such as `e8neon_v2.md`) is byte-for-byte original:
+Check all repository files or verify whether any downloaded/renamed copy is byte-for-byte original:
 
 ```bash
 # Verify every canonical file in this repository

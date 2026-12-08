@@ -2,37 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/E83Dargongenerated.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/verify.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/E8Lattice_SIngularity_Neon_Corrected_v2.md</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/integrity_manifest.json</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/LICENSE</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
