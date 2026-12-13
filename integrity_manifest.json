@@ -1,10 +1,17 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.2.1",
   "repository": "e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
   "author": "Dr. Csonka György Zbigniew",
   "zenodo_record": "https://zenodo.org/records/25076467",
   "verification_repo": "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification",
   "files": [
+    {
+      "filename": "the_e8_lattice_singularity_v21_poincare_conjecture_and_e8_obstruction.md",
+      "description": "Version 21 Addendum: Poincaré Conjecture, E8 Obstruction & 4D Smoothness",
+      "bytes": 13289,
+      "sha256": "f5ac5da66860fa247235727f3e9e64c3d8d45b121563a974e37826826a3f76d2",
+      "sha512": "28c30cace5a779556a03c32300f54c98a6213a016a96388d75c1be8c90aafff015184c522c808386c6300ec84e3c2d0e0bc26a68fd3d54293ea07975fc69e40b"
+    },
     {
       "filename": "E8_Lattice_Singularity_Neon_xhigh_Corrected_v20.md",
       "description": "Unified Single-Book Manuscript (Golden Pi Edition v20)",
@@ -50,9 +57,9 @@
     {
       "filename": "README.md",
       "description": "Repository Overview & Verification Guide",
-      "bytes": 1618,
-      "sha256": "30bb58e388f7727f28a22b60a037c848be3d8f97a66eb529396734ca5ba5977d",
-      "sha512": "a222d425be4ca7e7ec288a4cc7dff43ec9da9b6b45919450805f615fe7b0ebc76524456ae32cbd154b3fecabd2e917e165cc3ab60ad9a615d2da18339b62d25d"
+      "bytes": 1852,
+      "sha256": "9c97da8794f1316f51fc8e0697c1e69a6af74d90b208fdf6bd36dd8cc5834af4",
+      "sha512": "44fa06dc080f0445a6e322eed66e22e2adca06dbd7cb7fd98a66ca617e9be9828d60188e0e817d411b322106bbfb637dbf018c231d0365f9ccf8616b802a461e"
     }
   ]
 }
