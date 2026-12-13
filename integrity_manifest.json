@@ -1,13 +1,20 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "repository": "e8latticesingularity/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe",
   "author": "Dr. Csonka György Zbigniew",
-  "zenodo_record": "https://zenodo.org/records/24968959",
+  "zenodo_record": "https://zenodo.org/records/25076467",
   "verification_repo": "https://github.com/e8latticesingularity/E8-IVM-7.5-Verification",
   "files": [
     {
+      "filename": "E8_Lattice_Singularity_Neon_xhigh_Corrected_v20.md",
+      "description": "Unified Single-Book Manuscript (Golden Pi Edition v20)",
+      "bytes": 4374588,
+      "sha256": "6f82c6cd0cfb6a8cfcc5a1abf0978aa70f52475ccfbaa9fde86526a046feac1d",
+      "sha512": "21ebbe47623e1697591513a70ee1082e3e14627034c619af86e1c589eb2039a0d915963c5990505a9d56cde42d5034d9c5a2df0ef35d596cd0aa1cd26c963385"
+    },
+    {
       "filename": "E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md",
-      "description": "Unified Single-Book Manuscript (Golden Pi Edition v5)",
+      "description": "Unified Single-Book Manuscript (Golden Pi Edition v5, Archived)",
       "bytes": 4198451,
       "sha256": "be1b16118b12ac02b9028d9b223442442e578d1c5d0290c86013b7c81c87a5aa",
       "sha512": "7b2004727b5e5b4f00e0c00953eb3c24dd12ed865156c71dee3d3bda2e5b967b1d62a456b078e89e9ef2604bc6414595edea7b1d5917f1ffa18b0b60e8e5b1c8"
@@ -43,9 +50,9 @@
     {
       "filename": "README.md",
       "description": "Repository Overview & Verification Guide",
-      "bytes": 1566,
-      "sha256": "953ba07979fda7fad8b43241e949fc939b70fc3a3c1fa4100dd94456eb26ceb9",
-      "sha512": "f78b7251e77191686f65fda6c5f46c35db92ce8f2212ec7615f1509af7399f76ab401787fd95d2c5241ef7f1f1404d49f5f1f33e52b8c1927ae666ea4fea46ac"
+      "bytes": 1618,
+      "sha256": "30bb58e388f7727f28a22b60a037c848be3d8f97a66eb529396734ca5ba5977d",
+      "sha512": "a222d425be4ca7e7ec288a4cc7dff43ec9da9b6b45919450805f615fe7b0ebc76524456ae32cbd154b3fecabd2e917e165cc3ab60ad9a615d2da18339b62d25d"
     }
   ]
 }

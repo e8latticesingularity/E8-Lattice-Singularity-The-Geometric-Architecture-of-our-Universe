@@ -7,10 +7,10 @@ How to embed and stabilize a 64-tetrahedron Isotropic Vector Matrix (IVM) inside
 - **Official Website:** https://e8latticesingularity.com/
 - **Interactive 3D Visualization:** https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/ ([E83Dargongenerated.html](E83Dargongenerated.html) / [index.html](index.html))
 - **File Originality Checker (Browser App):** https://e8latticesingularity.github.io/E8-Lattice-Singularity-The-Geometric-Architecture-of-our-Universe/verify.html
-- **Unified Manuscript (Latest v5):** [E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md](E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md)
-- **Previous Archived Edition (v2):** [E8Lattice_SIngularity_Neon_Corrected_v2.md](E8Lattice_SIngularity_Neon_Corrected_v2.md)
-- **Symbolic & Numerical Proof Archive (32 Theorems, 36-Page PDF):** https://github.com/e8latticesingularity/E8-IVM-7.5-Verification
-- **Official Zenodo Record:** https://doi.org/10.5281/zenodo.24968959 (Concept DOI: `10.5281/zenodo.22111500`)
+- **Unified Manuscript (Latest v20):** [E8_Lattice_Singularity_Neon_xhigh_Corrected_v20.md](E8_Lattice_Singularity_Neon_xhigh_Corrected_v20.md)
+- **Previous Archived Editions:** [v5](E8_Lattice_Singularity_Neon_xhigh_Corrected_v5.md) | [v2](E8Lattice_SIngularity_Neon_Corrected_v2.md)
+- **Symbolic & Numerical Proof Archive (33 Theorems, v20 Synced ArXiv PDF & Experimental Blueprints):** https://github.com/e8latticesingularity/E8-IVM-7.5-Verification
+- **Official Zenodo Record:** https://doi.org/10.5281/zenodo.25076467 (Concept DOI: `10.5281/zenodo.22111500`)
 
 ## Verify File Originality (CLI)
 
